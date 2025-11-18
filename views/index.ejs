@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Code </title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png"/>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header>
+      <form action="/add" method="POST">
+        <input type="url" name="URL" placeholder="Enter the URL">
+      </form>
+    </header>
+    <main>
+      <figure class="card-container">
+        <img src="/images/<%= locals.URL ? "qr_img.png" : "image-fill.svg"%>" alt="qr image">
+        <figcaption class="card-container-text">
+          <p>Scan the QR code to visit the <a href="<%= URL %>"><%= locals.URL ? URL : "Respective Website" %></a>.</p>
+        </figcaption>
+      </figure>
+    </main>
+    <footer>
+    <a href="/images/<%= locals.URL ? "qr_img.png" : "nothing" %>" download>
+      <button class="download-btn btn-ghost">Download File</button>
+    </a>
+    </footer>
+  </body>
+</html>
